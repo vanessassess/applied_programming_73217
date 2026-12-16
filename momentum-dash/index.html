@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>New Tab</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Search -->
+  <form class="search" action="https://www.google.com/search" method="get">
+    <input name="q" type="text" placeholder="Search the web…" autocomplete="off">
+  </form>
+
+  <main class="center">
+    <p id="date" class="date"></p>
+    <h1 id="clock" class="clock">--:--</h1>
+    <p class="greeting">
+      <span id="greeting-text">Hello</span><span id="name-wrap">, <span id="name" title="Click to change your name"></span></span>
+    </p>
+
+    <!-- Asked once, if no name is saved yet -->
+    <form id="name-form" class="line-form hidden">
+      <label for="name-input">What's your name?</label>
+      <input id="name-input" type="text" maxlength="30" autocomplete="off">
+    </form>
+
+    <!-- Main focus for today -->
+    <form id="focus-form" class="line-form hidden">
+      <label for="focus-input">What is your main focus for today?</label>
+      <input id="focus-input" type="text" maxlength="80" autocomplete="off">
+    </form>
+    <div id="focus-view" class="focus hidden">
+      <p class="label">Today's focus</p>
+      <label class="focus-text">
+        <input id="focus-done" type="checkbox">
+        <span id="focus-text"></span>
+      </label>
+      <button id="focus-clear" class="link" type="button">clear</button>
+    </div>
+
+    <!-- Intentions for today -->
+    <section class="intentions">
+      <p class="label">Intentions for today</p>
+      <ul id="intention-list" class="chips"></ul>
+      <form id="intention-form">
+        <input id="intention-input" type="text" maxlength="40" placeholder="+ add an intention (e.g. be patient)" autocomplete="off">
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p id="quote" class="quote"></p>
+  </footer>
+
+  <p class="credit">
+    Photo: <a href="https://commons.wikimedia.org/wiki/File:Almsee_Nordbucht-4224.jpg">Almsee</a> by Isiwal,
+    <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
+  </p>
+
+  <!-- Quick links (top left) -->
+  <div class="links-widget">
+    <button id="links-toggle" class="pill" type="button">Links</button>
+    <div id="links-panel" class="panel links-panel hidden">
+      <h2>Quick links</h2>
+      <ul id="link-list" class="link-list"></ul>
+      <p id="links-empty" class="muted">No links yet. Add your favourite sites below.</p>
+      <form id="link-form" class="link-form">
+        <input id="link-name" type="text" maxlength="30" placeholder="Name (e.g. GitHub)" autocomplete="off">
+        <input id="link-url" type="text" maxlength="300" placeholder="Address (e.g. github.com)" autocomplete="off">
+        <button class="pill small" type="submit">Add link</button>
+      </form>
+      <p id="link-error" class="error hidden">Please enter a valid web address.</p>
+    </div>
+  </div>
+
+  <!-- Focus timer (top right) -->
+  <section class="timer">
+    <p id="timer-mode" class="label">Focus</p>
+    <p id="timer-time" class="timer-time">25:00</p>
+    <div class="timer-buttons">
+      <button id="timer-start" class="pill small" type="button">Start</button>
+      <button id="timer-reset" class="pill small" type="button">Reset</button>
+      <button id="timer-switch" class="pill small" type="button">Break</button>
+    </div>
+  </section>
+
+  <!-- Buttons for the side panels (bottom right) -->
+  <div class="bottom-right">
+    <button id="notes-toggle" class="pill" type="button">Notes</button>
+    <button id="tasks-toggle" class="pill" type="button">Tasks <span id="tasks-count"></span></button>
+  </div>
+
+  <!-- Notes scratchpad -->
+  <aside id="notes-panel" class="panel side-panel hidden">
+    <h2>Notes</h2>
+    <textarea id="notes-text" placeholder="Write anything… it is saved automatically."></textarea>
+  </aside>
+
+  <!-- Task tracker -->
+  <aside id="tasks-panel" class="panel side-panel hidden">
+    <h2>Tasks</h2>
+    <ul id="task-list" class="task-list"></ul>
+    <p id="tasks-empty" class="muted">No tasks yet. Add one below.</p>
+    <form id="task-form">
+      <input id="task-input" type="text" maxlength="100" placeholder="New task…" autocomplete="off">
+    </form>
+    <button id="tasks-clear-done" class="link" type="button">Clear completed</button>
+  </aside>
+
+  <script src="app.js"></script>
+</body>
+</html>

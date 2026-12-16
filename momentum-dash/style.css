@@ -1,0 +1,421 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  color: #fff;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
+  /* Photo: "Almsee Nordbucht" by Isiwal, CC BY-SA 4.0 (see README) */
+  background: #2c3e4f url("background.jpg") center / cover no-repeat fixed;
+}
+
+/* A soft dark overlay keeps the white text readable on any picture */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.5));
+  z-index: -1;
+}
+
+.hidden {
+  display: none !important;
+}
+
+input[type="text"] {
+  font: inherit;
+  color: #fff;
+  background: transparent;
+  border: none;
+  outline: none;
+}
+
+input::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.label {
+  margin: 0 0 6px;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.link {
+  font: inherit;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.75);
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.muted {
+  opacity: 0.7;
+  font-size: 0.9rem;
+}
+
+/* Search */
+.search {
+  margin-top: 28px;
+  width: min(460px, 90vw);
+}
+
+.search input {
+  width: 100%;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(6px);
+}
+
+/* Center block */
+.center {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 4px;
+  width: min(640px, 92vw);
+}
+
+.date {
+  margin: 0;
+  font-size: 1.1rem;
+  opacity: 0.9;
+}
+
+.clock {
+  margin: 0;
+  font-size: clamp(5rem, 14vw, 9rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.greeting {
+  margin: 4px 0 28px;
+  font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+  font-weight: 500;
+}
+
+#name {
+  cursor: pointer;
+}
+
+.line-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.line-form label {
+  font-size: 1.5rem;
+}
+
+.line-form input {
+  width: 80%;
+  text-align: center;
+  font-size: 1.4rem;
+  padding: 4px;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.9);
+}
+
+.focus {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.focus-text {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.6rem;
+  cursor: pointer;
+}
+
+.focus-text input {
+  width: 20px;
+  height: 20px;
+  accent-color: #fff;
+}
+
+.focus-text input:checked + span {
+  text-decoration: line-through;
+  opacity: 0.7;
+}
+
+/* Intentions */
+.intentions {
+  margin-top: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.chips {
+  list-style: none;
+  margin: 0 0 8px;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.chips li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(6px);
+}
+
+.chips button,
+.task-list button {
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+  opacity: 0.7;
+  font-size: 1rem;
+}
+
+#intention-input {
+  text-align: center;
+  width: 300px;
+}
+
+/* Quote */
+footer {
+  padding: 0 20px 24px;
+  text-align: center;
+}
+
+.quote {
+  margin: 0;
+  font-style: italic;
+  opacity: 0.9;
+}
+
+/* Shared: round glass buttons and dark panels */
+.pill {
+  font: inherit;
+  color: #fff;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(6px);
+  cursor: pointer;
+}
+
+.pill:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.pill.small {
+  padding: 5px 12px;
+  font-size: 0.85rem;
+}
+
+.panel {
+  width: 320px;
+  max-height: 60vh;
+  overflow-y: auto;
+  padding: 18px 20px;
+  border-radius: 14px;
+  background: rgba(15, 20, 35, 0.72);
+  backdrop-filter: blur(10px);
+  text-shadow: none;
+}
+
+.panel h2 {
+  margin: 0 0 10px;
+  font-size: 1.1rem;
+}
+
+.error {
+  margin: 8px 0 0;
+  color: #ffb4a8;
+  font-size: 0.85rem;
+}
+
+/* Bottom right: Notes and Tasks */
+.bottom-right {
+  position: fixed;
+  right: 24px;
+  bottom: 22px;
+  display: flex;
+  gap: 8px;
+}
+
+.side-panel {
+  position: fixed;
+  right: 24px;
+  bottom: 70px;
+}
+
+/* Notes */
+#notes-text {
+  width: 100%;
+  height: 220px;
+  resize: vertical;
+  font: inherit;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  padding: 10px;
+  outline: none;
+}
+
+/* Quick links (top left) */
+.links-widget {
+  position: fixed;
+  top: 24px;
+  left: 24px;
+}
+
+.links-panel {
+  margin-top: 8px;
+}
+
+.link-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.link-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.link-list a {
+  color: #fff;
+  text-decoration: none;
+}
+
+.link-list a:hover {
+  text-decoration: underline;
+}
+
+.link-list button {
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+  opacity: 0.7;
+  font-size: 1rem;
+}
+
+.link-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.link-form input {
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.link-form .pill {
+  align-self: flex-start;
+}
+
+/* Focus timer (top right) */
+.timer {
+  position: fixed;
+  top: 18px;
+  right: 24px;
+  text-align: right;
+}
+
+.timer .label {
+  margin: 0;
+}
+
+.timer-time {
+  margin: 0 0 6px;
+  font-size: 2.2rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.timer-buttons {
+  display: flex;
+  gap: 6px;
+  justify-content: flex-end;
+}
+
+/* Task tracker */
+
+.task-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.task-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.task-list label {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.task-list input:checked + span {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+#task-input {
+  width: 100%;
+  margin-top: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+/* Photo credit (required by the photo's licence) */
+.credit {
+  position: fixed;
+  left: 16px;
+  bottom: 12px;
+  font-size: 0.7rem;
+  opacity: 0.7;
+}
+
+.credit a {
+  color: inherit;
+}
