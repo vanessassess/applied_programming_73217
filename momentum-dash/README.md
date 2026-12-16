@@ -1,6 +1,6 @@
 # Momentum Dash replica
 
-![Screenshot of the new-tab page](screenshot.png)
+![Screenshot of the new-tab page](screenshot.jpg)
 
 ## Purpose
 
