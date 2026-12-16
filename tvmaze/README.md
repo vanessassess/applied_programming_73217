@@ -54,7 +54,7 @@ No configuration or API keys are needed.
 
 ## Learning
 
-_TODO (in my own words): what I learned, a challenge I encountered and how I approached it._
+In this project I learned how to use a REST API with JSON answers. When deciding on the features to be included in my application I wanted to add an overview of most popular shows on my landing page. But the API has no "popular shows" endpoint, so popularity had to be approximated with the weight field and ratings. Clicking a favourite was also at risk of being overwritten by the search dropdown (solved with on_change). I identified and overcame those obstacles and could finalize my webpage with all features originally planned.
 
 ## Limitations and assistance
 
@@ -62,4 +62,4 @@ _TODO (in my own words): what I learned, a challenge I encountered and how I app
 - "Popular" is based only on the first 3 pages of the show index (mostly older shows with low IDs) and on TVmaze's `weight` field, whose exact calculation is not documented in the app. Newer shows can be missing from the preview.
 - Favourites are stored locally per computer; there are no user accounts.
 - Only a few show fields are displayed (no cast, crew or images of episodes).
-- **Assistance:** the code and this README were written with help from Claude Code (Anthropic's AI coding assistant). _TODO: add any tutorials or other sources used._
+- **Assistance:** the code and this README were written with help from Claude Code (Anthropic's AI coding assistant).

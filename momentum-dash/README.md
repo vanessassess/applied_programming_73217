@@ -64,7 +64,7 @@ To use another photo as background, replace `background.jpg` (and update the cre
 
 ## Learning
 
-_TODO (in my own words): what I learned, a challenge I encountered and how I approached it._
+In this project I learned how to build a Chrome extension which I have never done before. It was interesting to think about which tools and features might be helpful for me and how I can use my browser, which I use on a daily basis, in a more organised and effective way. The development and implementation of the extension were simple to follow. Some challenges that I faced were finding a background photo that's legal to publish (licences, credit line), the browser using an old cached app.js after changes (reloading the extension), and keeping the timer correct across tabs by saving the end time instead of a counter.
 
 ## Limitations and assistance
 
@@ -74,4 +74,4 @@ _TODO (in my own words): what I learned, a challenge I encountered and how I app
 - The timer lengths (25 / 5 minutes) are fixed in `app.js` and cannot be changed on the page. The end-of-session tone only plays if a new-tab page is open at that moment.
 - Tested in Chrome as an unpacked extension (Developer mode). It was not tested in other browsers.
 - **Background photo:** "[Almsee Nordbucht](https://commons.wikimedia.org/wiki/File:Almsee_Nordbucht-4224.jpg)" by Isiwal, Wikimedia Commons, licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Changes: resized to 1920 × 1280 px (Wikimedia's own resized version). The resized photo in this repository is shared under the same licence. A credit line is also shown at the bottom left of the page.
-- **Assistance:** the code and this README were written with help from Claude Code (Anthropic's AI coding assistant). _TODO: add any tutorials or other sources used._
+- **Assistance:** the code and this README were written with help from Claude Code (Anthropic's AI coding assistant).

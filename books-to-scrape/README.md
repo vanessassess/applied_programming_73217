@@ -61,11 +61,11 @@ No configuration or API keys are needed.
 
 ## Learning
 
-_TODO (in my own words): what I learned, a challenge I encountered and how I approached it._
+In this project I learned how to scrape data and organise the output in a structured database. A challenge I faced during the testing was that the streamlit run app.py didn't work at first. The database path depended on the folder the app was started from, and the virtual environment had to be activated first. Also, my README file claimed the wrong Python version, which had to be corrected. To solve these challenges the app now looks for the database next to the script and the README explains how to activate the virtual environment.
 
 ## Limitations and assistance
 
 - Only the information on the category pages is stored. Details such as the description, UPC or exact stock count (only on each book's own page) are not collected.
 - The scraper depends on the current HTML structure of the website. If the site changes, the CSS selectors need to be updated.
 - There is no incremental update: each run replaces all data.
-- **Assistance:** the code and this README were written with help from Claude Code (Anthropic's AI coding assistant). _TODO: add any tutorials or other sources used._
+- **Assistance:** the code and this README were written with help from Claude Code (Anthropic's AI coding assistant).
