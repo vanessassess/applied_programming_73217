@@ -17,12 +17,13 @@ A Streamlit web app that connects to the public [TVmaze API](https://www.tvmaze.
 - **Popular shows:** TVmaze has no "most popular" endpoint. The app therefore takes the shows from the first 3 index pages and sorts them by the `weight` field that TVmaze returns for every show, and then by rating. The top 12 are shown. This is an approximation, not an official popularity ranking.
 - **Genres:** the genre list is built from all genres that appear in those shows.
 - Show summaries come as HTML (`<p>`, `<b>`), so the tags are removed before they are displayed.
-- Answers are cached for one hour, the show index for one day (`st.cache_data`), so the app does not send the same request again on every click. This keeps the app fast and reduces the number of calls to the API, which has a rate limit.
+- Answers are cached for one hour, the show index for one day (`st.cache_data`), so the app does not send the same request again on every click. This keeps the app fast and reduces the number of calls to the API, which has a rate limit (at least 20 calls every 10 seconds per IP address, according to TVmaze).
+- **Licence:** according to the [TVmaze API documentation](https://www.tvmaze.com/api), use of the API is licensed under [CC BY-SA](https://creativecommons.org/licenses/by-sa/4.0/). Attribution is given by linking back to TVmaze: the app shows an **Open on TVmaze** link for every show.
 
 ## Data persistence
 
 - **What:** the favourite shows: TVmaze show ID, name and the time it was added.
-- **Where:** a SQLite file `favorites.db` in this folder. It is created automatically the first time the app runs.
+- **Where:** a SQLite file `favorites.db` in this folder. If it does not exist, it is created automatically the first time the app runs. The repository includes it with two example favourites; delete the file to start with an empty list.
 - **Why:** favourites should still be there after the app is closed. SQLite is built into Python and needs no server. Only the ID and name are stored, because all other details can be loaded fresh from the API.
 - All other data (search results, show details, episodes) is not stored, it is always loaded from the API.
 
@@ -40,7 +41,7 @@ If the API cannot be reached (e.g. no internet), the app shows an error message.
 
 ## Setup
 
-Requires Python 3.10 or newer and an internet connection.
+Requires Python 3.11 or newer (check with `python3 --version`) and an internet connection.
 
 ```bash
 cd tvmaze
@@ -62,4 +63,5 @@ In this project I learned how to use a REST API with JSON answers. When deciding
 - "Popular" is based only on the first 3 pages of the show index (mostly older shows with low IDs) and on TVmaze's `weight` field, whose exact calculation is not documented in the app. Newer shows can be missing from the preview.
 - Favourites are stored locally per computer; there are no user accounts.
 - Only a few show fields are displayed (no cast, crew or images of episodes).
+- If TVmaze's rate limit is reached (HTTP 429), the app shows an error message instead of retrying automatically. Because answers are cached, this is unlikely in normal use.
 - **Assistance:** the code and this README were written with help from Claude Code (Anthropic's AI coding assistant).
