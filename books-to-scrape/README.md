@@ -36,7 +36,7 @@ The page shows the number of matching books, average price and rating, a table o
 
 ## Setup
 
-Requires Python 3.10 or newer.
+Requires Python 3.11 or newer (check with `python3 --version`).
 
 ```bash
 cd books-to-scrape

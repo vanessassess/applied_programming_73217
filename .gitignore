@@ -10,6 +10,7 @@ env/
 .env
 .env.*
 !.env.example
+**/.streamlit/secrets.toml
 
 # Node (if ever used)
 node_modules/
