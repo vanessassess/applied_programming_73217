@@ -16,7 +16,7 @@ The project was audited twice with the audit prompt from the assignment, using C
 | Finding | Type | Action needed? | Why | Fix |
 |---------|------|----------------|-----|-----|
 | README said Python 3.10, but pandas 3.1.2 and Streamlit 1.68.0 need 3.11 | Confirmed | Yes | The install would fail for anyone on Python 3.10, so the setup was not reproducible | README now says 3.11 or newer (`6c130c7`) |
-| Learning section was a placeholder | Confirmed | Yes | Required by the assignment | Written by me (`a282b72`) |
+| Learning section was a placeholder | Confirmed | Yes | Required by the assignment | Written by the owner (`a282b72`) |
 | Assistance did not list other sources | Confirmed | Yes | Required by the assignment | Completed (`a282b72`) |
 | `.streamlit/secrets.toml` not ignored | Possible concern | Yes | Not used today, but it is Streamlit's standard place for secrets. Ignoring it costs nothing and prevents a future leak | Added `**/.streamlit/secrets.toml` to `.gitignore` (`6c130c7`) |
 | `books.db` is tracked | Checked | No | Committed on purpose, so the app can be tried without scraping first. It only contains public book data | None |
