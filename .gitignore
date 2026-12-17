@@ -22,3 +22,6 @@ node_modules/
 
 # Local AI assistant config
 .claude/
+
+# Audit evidence PDF (sent separately by email)
+/audit-evidence.pdf
